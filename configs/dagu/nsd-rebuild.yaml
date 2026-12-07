@@ -4,14 +4,14 @@ retry_policy:
 
 ssh:
   user: root
-  host: ransom.bob.house
+  host: docker2.bob.house
   key: /run/secrets/id_rsa
   known_host_file: /run/secrets/known_hosts
 
 steps:
   - id: inspect_image
     run: |
-      docker image inspect --format '{{.Created}}' ransom-nsd01:latest \
+      docker image inspect --format '{{.Created}}' stacks-nsd01:latest \
         | { read dt; date --date "$dt" --iso-8601=ns --universal; }
     output:
       image_date:
@@ -29,7 +29,7 @@ steps:
   - id: test
     description: is the base image newer than the current image?
     run: |
-      if [ '"${inspct_base_image.output.base_image_daete}"' \> '"${inspect_image.output.image_date}"' ]
+      if [ '"${inspct_base_image.output.base_image_date}"' \> '"${inspect_image.output.image_date}"' ]
       then
         printf "out-of-date"
       else
@@ -41,8 +41,9 @@ steps:
         from: stdout
   - name: rebuild
     run: |
-      docker compose --file /opt/repos/stacks/ransom/docker-compose.yml build nsd01 nsd20 --pull
-      docker compose --file /opt/repos/stacks/ransom/docker-compose.yml up nsd01 nsd20 --detach
+      cd /opt/repos/stacks/
+      docker compose build nsd01 nsd20 --pull
+      docker compose up nsd01 nsd20 --detach
     preconditions:
       - condition: "${test.output.result}"
         expected: "out-of-date"
