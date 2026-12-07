@@ -90,11 +90,11 @@ services:
       resources:
         limits:
           cpus: 1
-          memory: 128M
-          pids: 4
+          memory: 160M
+          pids: 3
         reservations:
           cpus: 1
-          memory: 128M
+          memory: 160M
     dns: [ 192.168.1.65, ]
     labels:
       dd.link.template: https://github.com/thinkst/opencanary/releases/tag/v$${major}.$${minor}.$${patch}
