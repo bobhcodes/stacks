@@ -1,0 +1,107 @@
+[
+  {
+    "id": "apt-update",
+    "execute-command": "/opt/repos/stacks/scripts/apt-update.sh",
+    "include-command-output-in-response": true,
+    "trigger-rule":
+    {
+      "or":
+      [
+        { "match": { "type": "ip-whitelist", "ip-range": "127.0.0.1" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "172.16.0.0/12" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "192.168.0.0/16" } }
+      ]
+    }
+  },
+  {
+    "id": "apt-upgrade",
+    "execute-command": "/usr/bin/apt",
+    "pass-arguments-to-command":
+    [
+      { "source": "string", "name": "upgrade" },
+      { "source": "string", "name": "--assume-yes" },
+      { "source": "string", "name": "-qq" }
+    ],
+    "include-command-output-in-response": true,
+    "trigger-rule":
+    {
+      "or":
+      [
+        { "match": { "type": "ip-whitelist", "ip-range": "127.0.0.1" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "172.16.0.0/12" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "192.168.0.0/16" } }
+      ]
+    }
+  },
+  {
+    "id": "docker-ps",
+    "execute-command": "/opt/repos/stacks/scripts/docker-ps.sh",
+    "include-command-output-in-response": true,
+    "trigger-rule":
+    {
+      "or":
+      [
+        { "match": { "type": "ip-whitelist", "ip-range": "127.0.0.1" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "172.16.0.0/12" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "192.168.0.0/16" } }
+      ]
+    }
+  },
+  {
+    "id": "docker-pull",
+    "execute-command": "/opt/repos/stacks/scripts/docker-pull.sh",
+    "include-command-output-in-response": true,
+    "pass-arguments-to-command":
+    [
+      { "source": "url", "name": "profile" }
+    ],
+    "trigger-rule":
+    {
+      "or":
+      [
+        { "match": { "type": "ip-whitelist", "ip-range": "127.0.0.1" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "172.16.0.0/12" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "192.168.0.0/16" } }
+      ]
+    }
+  },
+  {
+    "id": "docker-up",
+    "execute-command": "/opt/repos/stacks/scripts/docker-up.sh",
+    "include-command-output-in-response": true,
+    "pass-arguments-to-command":
+    [
+      { "source": "url", "name": "profile" },
+      { "source": "url", "name": "service" }
+    ],
+    "trigger-rule":
+    {
+      "or":
+      [
+        { "match": { "type": "ip-whitelist", "ip-range": "127.0.0.1" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "172.16.0.0/12" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "192.168.0.0/16" } }
+      ]
+    }
+  },
+  {
+    "id": "docker-down",
+    "execute-command": "/opt/repos/stacks/scripts/docker-down.sh",
+    "command-working-directory": "/usr/bin/",
+    "pass-arguments-to-command":
+    [
+      { "source": "url", "name": "profile" },
+      { "source": "url", "name": "service" }
+    ],
+    "include-command-output-in-response": true,
+    "trigger-rule":
+    {
+      "or":
+      [
+        { "match": { "type": "ip-whitelist", "ip-range": "127.0.0.1" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "172.16.0.0/12" } },
+        { "match": { "type": "ip-whitelist", "ip-range": "192.168.0.0/16" } }
+      ]
+    }
+  }
+]
