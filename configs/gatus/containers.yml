@@ -508,33 +508,33 @@ endpoints:
     conditions: *conditions-definition
     alerts: *alerts-definition
 
-  - name: socket-proxy DOCKER2
+  - name: docker-socket-proxy DOCKER2
     group: containers
-    url: http://192.168.20.65:2375/v1.57/containers/socket-proxy/json
+    url: http://192.168.20.65:2375/v1.57/containers/docker-socket-proxy/json
     conditions: *conditions-definition
     alerts: *alerts-definition
 
-  - name: socket-proxy FREEMAN
+  - name: docker-socket-proxy FREEMAN
     group: containers
-    url: http://192.168.20.60:2375/v1.57/containers/socket-proxy/json
+    url: http://192.168.20.60:2375/v1.57/containers/docker-socket-proxy/json
     conditions: *conditions-definition
     alerts: *alerts-definition
 
-  - name: socket-proxy MEDIA1
+  - name: docker-socket-proxy MEDIA1
     group: containers
-    url: http://192.168.20.70:2375/v1.57/containers/socket-proxy/json
+    url: http://192.168.20.70:2375/v1.57/containers/docker-socket-proxy/json
     conditions: *conditions-definition
     alerts: *alerts-definition
 
-  - name: socket-proxy SHAXS
+  - name: docker-socket-proxy SHAXS
     group: containers
-    url: http://192.168.20.55:2375/v1.57/containers/socket-proxy/json
+    url: http://192.168.20.55:2375/v1.57/containers/docker-socket-proxy/json
     conditions: *conditions-definition
     alerts: *alerts-definition
 
-  - name: socket-proxy WAN1
+  - name: docker-socket-proxy WAN1
     group: containers
-    url: http://192.168.1.85:2375/v1.57/containers/socket-proxy/json
+    url: http://192.168.1.85:2375/v1.57/containers/docker-socket-proxy/json
     conditions: *conditions-definition
     alerts: *alerts-definition
 

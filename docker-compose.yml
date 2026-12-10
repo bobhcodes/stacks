@@ -7,18 +7,63 @@ include:
   - ./docker-compose-wan1.yml
 
 services:
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:${DOCKER_SOCKET_PROXY_IMAGE_TAG?:missing docker-socket-proxy image tag}
+    cap_drop: [ ALL, ]
+    container_name: docker-socket-proxy
+    environment:
+      DISABLE_IPV6: "true"
+      LOG_LEVEL: info
+      TZ: Etc/UTC
+
+      POST: "0"
+      ALLOW_START: "0"
+      ALLOW_STOP: "0"
+      ALLOW_PAUSE: "0"
+      ALLOW_UNPAUSE: "0"
+
+      CONTAINERS: "1"
+      EVENTS: "1"
+      IMAGES: "1"
+      INFO: "1"
+      PING: "1"
+      SERVICES: "1"
+      VERSION: "1"
+    healthcheck:
+      test: wget --spider http://127.0.0.1:2375/version || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    labels:
+      dd.link.template: https://github.com/Tecnativa/docker-socket-proxy/releases/tag/v$${major}.$${minor}.$${patch}
+      dd.tag.family: loose
+      dd.tag.include: ^v\d+\.\d+\.\d+$$
+      dd.watch: "true"
+      traefik.docker.network: traefik-network
+      traefik.tcp.routers.docker-socket-proxy-router.entrypoints: docker
+      traefik.tcp.routers.docker-socket-proxy-router.rule: HostSNI(`*`)
+      traefik.tcp.services.docker-socket-proxy-service.loadbalancer.server.port: "2375"
+    networks:
+      docker-socket-proxy: null
+      traefik: null
+    read_only: true
+    security_opt: [ no-new-privileges=true, ]
+    tmpfs: [ /run, /tmp, ]
+    volumes: [ /var/run/docker.sock:/var/run/docker.sock, ]
+
   glances:
     image: nicolargo/glances:latest
     cap_drop: [ ALL, ]
     cap_add: [ SYS_ADMIN, SYS_RAWIO, ]
     container_name: glances
     depends_on:
-      socket-proxy:
+      docker-socket-proxy:
         condition: service_healthy
       traefik:
         condition: service_healthy
     environment:
-      DOCKER_HOST: tcp://socket-proxy:2375
+      DOCKER_HOST: tcp://docker-socket-proxy:2375
       GLANCES_OPT: -w
     labels:
       traefik.docker.network: traefik-network
@@ -27,7 +72,7 @@ services:
       traefik.http.routers.glances-router.tls: "true"
       traefik.http.services.glances-service.loadbalancer.server.port: "61208"
     networks:
-      socket-proxy: null
+      docker-socket-proxy: null
       traefik: null
     pid: host
     security_opt: [ no-new-privileges=true, ]
@@ -125,57 +170,12 @@ services:
       # Mount repository location
       - ${ROOT_DIR:-}/repository/:/repository/:rw
 
-  socket-proxy:
-    image: tecnativa/docker-socket-proxy:${DOCKER_SOCKET_PROXY_IMAGE_TAG?:missing docker-socket-proxy image tag}
-    cap_drop: [ ALL, ]
-    container_name: socket-proxy
-    environment:
-      DISABLE_IPV6: "true"
-      LOG_LEVEL: info
-      TZ: Etc/UTC
-
-      POST: "0"
-      ALLOW_START: "0"
-      ALLOW_STOP: "0"
-      ALLOW_PAUSE: "0"
-      ALLOW_UNPAUSE: "0"
-
-      CONTAINERS: "1"
-      EVENTS: "1"
-      IMAGES: "1"
-      INFO: "1"
-      PING: "1"
-      SERVICES: "1"
-      VERSION: "1"
-    healthcheck:
-      test: wget --spider http://127.0.0.1:2375/version || exit 1
-      interval: 5s
-      timeout: 3s
-      retries: 3
-      start_period: 5s
-    labels:
-      dd.link.template: https://github.com/Tecnativa/docker-socket-proxy/releases/tag/v$${major}.$${minor}.$${patch}
-      dd.tag.family: loose
-      dd.tag.include: ^v\d+\.\d+\.\d+$$
-      dd.watch: "true"
-      traefik.docker.network: traefik-network
-      traefik.tcp.routers.socket-proxy-router.entrypoints: docker
-      traefik.tcp.routers.socket-proxy-router.rule: HostSNI(`*`)
-      traefik.tcp.services.socket-proxy-service.loadbalancer.server.port: "2375"
-    networks:
-      socket-proxy: null
-      traefik: null
-    read_only: true
-    security_opt: [ no-new-privileges=true, ]
-    tmpfs: [ /run, /tmp, ]
-    volumes: [ /var/run/docker.sock:/var/run/docker.sock, ]
-
   traefik:
     image: traefik:${TRAEFIK_IMAGE_TAG?:missing traefik image tag}
     cap_drop: [ ALL, ]
     container_name: traefik
     depends_on:
-      socket-proxy:
+      docker-socket-proxy:
         condition: service_healthy
     env_file:
       - ${REPOS_DIR:-/opt/repos}/Configurations/traefik.env
@@ -199,7 +199,7 @@ services:
       traefik.http.services.traefik-service.loadbalancer.server.port: "8080"
     networks:
       default: null
-      socket-proxy: null
+      docker-socket-proxy: null
       traefik: null
     ports:
       - 222:222/tcp
@@ -270,8 +270,8 @@ networks:
   romm:
     name: romm-network
     internal: "true"
-  socket-proxy:
-    name: socket-proxy-network
+  docker-socket-proxy:
+    name: docker-socket-proxy-network
     internal: "true"
   traefik:
     name: traefik-network

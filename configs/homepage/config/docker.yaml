@@ -7,7 +7,7 @@ docker2:
   port: 2375
 
 freeman-docker:
-  host: socket-proxy
+  host: docker-socket-proxy
   port: 2375
 
 media1-docker:

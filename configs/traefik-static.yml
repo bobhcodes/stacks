@@ -85,6 +85,6 @@ ping: {}
 
 providers:
   docker:
-    endpoint: tcp://socket-proxy:2375
+    endpoint: tcp://docker-socket-proxy:2375
   file:
     directory: /etc/traefik/dynamic_conf/

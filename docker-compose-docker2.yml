@@ -172,7 +172,7 @@ services:
     cap_drop: [ ALL, ]
     container_name: drydock
     depends_on:
-      socket-proxy:
+      docker-socket-proxy:
         condition: service_healthy
       traefik:
         condition: service_healthy
@@ -194,7 +194,7 @@ services:
       DD_SECURITY_TRIVY_TIMEOUT: "120000"
       DD_SERVER_FEATURE_DELETE: "false"
       DD_SERVER_TRUSTPROXY: "1" 
-      DD_WATCHER_DOCKER2_HOST: socket-proxy
+      DD_WATCHER_DOCKER2_HOST: docker-socket-proxy
       DD_WATCHER_DOCKER2_CRON: 0 6,18 * * *
       DD_WATCHER_DOCKER2_WATCHBYDEFAULT: "false"
       DD_WATCHER_FREEMAN_HOST: freeman.bob.house
@@ -228,7 +228,7 @@ services:
     user: 1000:1000
     networks:
       default: null
-      socket-proxy: null
+      docker-socket-proxy: null
       traefik: null
 
   freshrss:

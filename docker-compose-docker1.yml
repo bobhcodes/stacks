@@ -259,14 +259,14 @@ services:
     container_name: dozzle
     dns: [ 192.168.20.65, ]
     depends_on:
-      socket-proxy:
+      docker-socket-proxy:
         condition: service_started
       traefik:
         condition: service_healthy
     environment:
       DOZZLE_AUTH_PROVIDER: simple
       DOZZLE_NO_ANALYTICS: "true"
-      DOZZLE_REMOTE_HOST: tcp://docker-docker2.bob.house:2375|docker2,tcp://socket-proxy:2375|freeman,tcp://docker-media1.bob.house:2375|media1,tcp://docker-shaxs.bob.house:2375|shaxs,tcp://docker-wan1.bob.house:2375|wan1
+      DOZZLE_REMOTE_HOST: tcp://docker-docker2.bob.house:2375|docker2,tcp://docker-socket-proxy:2375|freeman,tcp://docker-media1.bob.house:2375|media1,tcp://docker-shaxs.bob.house:2375|shaxs,tcp://docker-wan1.bob.house:2375|wan1
     healthcheck:
       test: ["CMD", "/dozzle", "healthcheck"]
       interval: 5s
@@ -281,7 +281,7 @@ services:
       traefik.http.services.dozzle-service.loadbalancer.server.port: "8080"
     networks:
       default: null
-      socket-proxy: null
+      docker-socket-proxy: null
       traefik: null
     profiles: [ docker1, docker1a, ]
     read_only: true
@@ -375,7 +375,7 @@ services:
       traefik.http.services.gatus-service.loadbalancer.server.port: "8080"
     networks:
       default: null
-      socket-proxy: null
+      docker-socket-proxy: null
       traefik: null
     profiles: [ docker1, docker1a, ]
     read_only: true
@@ -434,7 +434,7 @@ services:
     container_name: homepage
     dns: [ 192.168.20.65, ]
     depends_on:
-      socket-proxy:
+      docker-socket-proxy:
         condition: service_started
       traefik:
         condition: service_healthy
@@ -455,7 +455,7 @@ services:
       traefik.http.services.homepage-service.loadbalancer.server.port: "3000"
     networks:
       default: null
-      socket-proxy: null
+      docker-socket-proxy: null
       traefik: null
     profiles: [ docker1, docker1b, ]
     security_opt: [ no-new-privileges=true, ]

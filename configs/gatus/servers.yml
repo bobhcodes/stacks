@@ -76,7 +76,7 @@ suites:
         conditions: *telegraf-conditions-definition
         alerts: *alerts-definition
       - name: docker freeman
-        url: http://socket-proxy:2375/v1.57/_ping
+        url: http://docker-socket-proxy:2375/v1.57/_ping
         conditions: *docker-conditions-definition
         alerts: *alerts-definition
       - name: traefik freeman
