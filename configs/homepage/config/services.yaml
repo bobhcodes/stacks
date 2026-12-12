@@ -135,6 +135,12 @@
         icon: /icons/drydock.png
         server: docker2
         container: drydock
+    - Elengrab: &elengrab
+        description: Self-hosted cross-platform downloader and media viewer
+        href: https://elengrab.bob.house
+        icon: /icons/elengrab.png
+        server: media1-docker
+        container: elengrab
     - Feishin: &feishin
         description: A modern self-hosted music player
         href: https://feishin.bob.house
@@ -1095,6 +1101,7 @@
           - Traefik: *traefikwan1
 
 - Media:
+    - Elengrab: *elengrab
     - Feishin: *feishin
     - Ganymede: *ganymede
     - Gluetun: *gluetunmedia1

@@ -36,6 +36,9 @@ fi
 
 if [[ $(hostname --long) =~ ^media1 ]]; then
 	echo media1
+	make_user_directory "/mnt/md1/elengrab/cookies/"
+	make_user_directory "/mnt/md1/elengrab/downloads/"
+	make_user_directory "/mnt/md1/elengrab/media/"
 	make_user_directory "/mnt/md1/ganymede/"
 	make_user_directory "/mnt/md1/MediaThumbnails/navidrome/"
 	make_user_directory "/mnt/md1/retro/"

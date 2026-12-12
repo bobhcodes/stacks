@@ -20,6 +20,38 @@ services:
     user: 1000:1000
     volumes: [ /mnt/md1/downloads/wads/:/srv/private/:ro, ]
 
+  elengrab:
+    image: neosy/elengrab:latest
+    cap_drop: [ ALL, ]
+    cap_add: [ CHOWN, SETGID, SETUID, ]
+    container_name: elengrab
+    dns: [ 9.9.9.9, ]
+    depends_on:
+      traefik:
+        condition: service_healthy
+    environment:
+      ELENGRAB_DOWNLOAD_WORKERS: "3"
+      ELENGRAB_LOG_LEVEL: info # debug, info, warn, error.
+      TZ: Etc/UTC
+    labels:
+      traefik.http.routers.elengrab-router.entrypoints: lan
+      traefik.http.routers.elengrab-router.rule: Host(`elengrab.bob.house`)
+      traefik.http.routers.elengrab-router.tls: "true"
+      traefik.http.services.elengrab-service.loadbalancer.server.port: "8080"
+    networks:
+      default: null
+      traefik: null
+    profiles: [ media1, media1a, ]
+    read_only: true
+    security_opt: [ no-new-privileges=true, ]
+    tmpfs: [ "/tmp/:noexec,nosuid", ]
+    volumes:
+      - ${DATA_DIR:-/opt/appdata}/elengrab/db/:/app_n/sqlite/:rw
+      - ${DATA_DIR:-/opt/appdata}/elengrab/logs/:/app_n/logs/:rw
+      - /mnt/md1/elengrab/cookies/:/app_n/cookies/:rw
+      - /mnt/md1/elengrab/downloads/:/app_n/downloads/:rw
+      - /mnt/md1/elengrab/media/:/app_n/media/:rw
+
   feishin:
     image: ghcr.io/jeffvli/feishin:latest
     cap_drop: [ ALL, ]

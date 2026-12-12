@@ -224,6 +224,8 @@ configs:
     content: |
       /adguard01/querylog.json*
       /adguard20/querylog.json*
+      /elengrab/db/backups/*
+      /elengrab/logs/*
       /lidarr/logs.db*
       /metube/state/*.old
       /ollama/models/blobs/
