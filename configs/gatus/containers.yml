@@ -111,6 +111,12 @@ endpoints:
     conditions: *conditions-definition
     alerts: *alerts-definition
 
+  - name: elengrab
+    group: containers
+    url: http://192.168.20.70:2375/v1.57/containers/elengrab/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
   - name: feishin
     group: containers
     url: http://192.168.20.70:2375/v1.57/containers/feishin/json
