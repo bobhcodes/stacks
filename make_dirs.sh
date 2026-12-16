@@ -31,6 +31,7 @@ if [[ $(hostname --long) =~ ^docker2 ]]; then
 	make_user_directory "/opt/appdata/jotty/config/"
 	make_user_directory "/opt/appdata/jotty/data/"
 	make_user_directory "/opt/appdata/rabbitmq/"
+	make_user_directory "/opt/appdata/silverbullet/"
 	make_user_directory "/opt/appdata/snipo/"
 fi
 

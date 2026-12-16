@@ -889,6 +889,12 @@
         widget:
           type: scrutiny
           url: https://scrutiny.bob.house
+    - Silverbullet: &silverbullet
+        description: The malleable knowledge base for you and your team
+        href: https://silverbullet.bob.house/
+        icon: silverbullet.png
+        server: docker2
+        container: silverbullet
     - Snipo: &snipo
         description: Single-user snippet-manager web app
         href: https://snipo.bob.house/
@@ -1055,6 +1061,7 @@
     - Open WebUI: *openwebui
     - RabbitMQ: *rabbitmq
     - Restfox: *restfox
+    - Silverbullet: *silverbullet
     - Snipo: *snipo
     - Speakr: *speakr
     - Sshwifty: *sshwifty
