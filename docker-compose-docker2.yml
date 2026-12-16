@@ -835,6 +835,30 @@ services:
     tmpfs: [ /root/.npm/, ]
     volumes: [ "${DATA_DIR:-/opt/appdata}/restfox/:/app/data/:rw", ]
 
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:latest
+    cap_drop: [ ALL, ]
+    container_name: silverbullet
+    depends_on:
+      traefik:
+        condition: service_healthy
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      SB_UPDATE_CHECK: "false"
+    labels:
+      traefik.http.routers.silverbullet-router.entrypoints: lan
+      traefik.http.routers.silverbullet-router.rule: Host(`silverbullet.bob.house`)
+      traefik.http.routers.silverbullet-router.tls: "true"
+      traefik.http.services.silverbullet-service.loadbalancer.server.port: "3000"
+    networks:
+      traefik: null
+    profiles: [ docker2, docker2b, ]
+    read_only: "true"
+    security_opt: [ no-new-privileges=true, ]
+    user: 1000:1000
+    volumes: [ "${DATA_DIR:-/opt/appdata}/silverbullet/:/data/:rw", ]
+
   snipo:
     image: ghcr.io/mohamedelashri/snipo:latest
     cap_drop: [ ALL, ]

@@ -502,6 +502,12 @@ endpoints:
     conditions: *conditions-definition
     alerts: *alerts-definition
 
+  - name: silverbullet
+    group: containers
+    url: http://192.168.20.65:2375/v1.57/containers/silverbullet/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
   - name: snipo
     group: containers
     url: http://192.168.20.65:2375/v1.57/containers/snipo/json
