@@ -88,3 +88,9 @@ http:
       loadBalancer:
         servers:
         - url: "http://192.168.1.5"
+
+tls:
+  options:
+    default:
+      minVersion: VersionTLS13
+      curvePreferences: [ SecP256r1MLKEM768, SecP384r1MLKEM1024, X25519MLKEM768, ]
