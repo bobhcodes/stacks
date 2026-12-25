@@ -46,7 +46,8 @@ services:
     security_opt: [ no-new-privileges=true, ]
     tmpfs: [ "/tmp/:noexec,nosuid", ]
     volumes:
-      - ${DATA_DIR:-/opt/appdata}/elengrab/db/:/app_n/sqlite/:rw
+      - ${DATA_DIR:-/opt/appdata}/elengrab/db/backups/:/app_n/sqlite/backups/:rw
+      - ${DATA_DIR:-/opt/appdata}/elengrab/db/data/:/app_n/sqlite/data/:rw
       - ${DATA_DIR:-/opt/appdata}/elengrab/logs/:/app_n/logs/:rw
       - /mnt/md1/elengrab/cookies/:/app_n/cookies/:rw
       - /mnt/md1/elengrab/downloads/:/app_n/downloads/:rw
