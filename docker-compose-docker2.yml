@@ -132,13 +132,18 @@ services:
       - ./configs/donetick/selfhosted.yaml:/config/selfhosted.yaml:ro
 
   degoog:
-    image: ghcr.io/fccview/degoog:latest
+    image: ghcr.io/degoog-org/degoog:latest
     cap_drop: [ ALL, ]
     cap_add: [ CHOWN, SETGID, SETUID, ]
     container_name: degoog
     depends_on:
       gluetun:
         condition: service_healthy
+    env_file:
+      - ${REPOS_DIR:-/opt/repos}/Configurations/degoog.env
+    environment:
+      DEGOOG_BASE_URL: https://degoog.bob.house
+      DEGOOG_PUBLIC_INSTANCE: "false"
     labels:
       traefik.enable: "false"
     network_mode: service:gluetun
