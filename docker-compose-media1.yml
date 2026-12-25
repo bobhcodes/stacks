@@ -329,7 +329,6 @@ services:
       traefik: null
     profiles: [ media1, media1a, ]
     security_opt: [ no-new-privileges=true, ]
-    tmpfs: [ "/data/temp/:exec,nosuid,uid=1000,gid=1000", ]
     user: 1000:1000
     volumes:
       - ${DATA_DIR:-/opt/appdata}/metube/:/data/:rw
