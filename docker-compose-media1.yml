@@ -775,6 +775,7 @@ services:
       traefik: null
     profiles: [ media1, media1a, ]
     security_opt: [ no-new-privileges=true, ]
+    user: 1000:1000
     volumes:
       - ${DATA_DIR:-/opt/appdata}/tunarr/:/config/tunarr/:rw
       - /mnt/md1/anime/:/media/anime/:ro
