@@ -158,7 +158,7 @@ services:
       - ${DATA_DIR:-/opt/appdata}/authentik/custom-templates/:/templates/:rw
 
   baikal:
-    image: ckulka/baikal:nginx
+    image: ckulka/baikal:latest
     cap_drop: [ ALL, ]
     cap_add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID, ]
     container_name: baikal
