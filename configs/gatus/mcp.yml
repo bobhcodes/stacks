@@ -1,0 +1,82 @@
+endpoints:
+  - name: docker2
+    group: mcp
+    url: https://mcp-server-docker2.bob.house
+    method: POST
+    headers: &headers-definition
+      Accept: "application/json, text/event-stream"
+      Content-Type: "application/json"
+      MCP-Protocol-Version: "2025-11-25"
+    body: |
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {}
+      }
+    conditions: &conditions-definition
+      - "len([BODY]) > 0"
+      - "[RESPONSE_TIME] < 50"
+      - "[STATUS] == 200"
+    alerts: &alerts-definition
+      - type: ntfy
+
+  - name: freeman
+    group: mcp
+    url: https://mcp-server-freeman.bob.house
+    method: POST
+    headers: *headers-definition
+    body: |
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {}
+      }
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: media1
+    group: mcp
+    url: https://mcp-server-media1.bob.house
+    method: POST
+    headers: *headers-definition
+    body: |
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {}
+      }
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: shaxs
+    group: mcp
+    url: https://mcp-server-shaxs.bob.house
+    method: POST
+    headers: *headers-definition
+    body: |
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {}
+      }
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: wan1
+    group: mcp
+    url: https://mcp-server-wan1.bob.house
+    method: POST
+    headers: *headers-definition
+    body: |
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {}
+      }
+    conditions: *conditions-definition
+    alerts: *alerts-definition

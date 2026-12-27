@@ -182,6 +182,15 @@ endpoints:
     conditions: *conditions-definition
     alerts: *alerts-definition
 
+  - name: mcp-server-docker2 .1
+    group: dns .1
+    url: 192.168.1.50
+    dns:
+      query-name: mcp-server-docker2.bob.house
+      query-type: CNAME
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
   - name: mockoon .1
     group: dns .1
     url: 192.168.1.50

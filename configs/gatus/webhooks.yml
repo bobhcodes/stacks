@@ -1,0 +1,34 @@
+endpoints:
+  - name: docker2
+    group: webhooks
+    url: http://docker2.bob.house:9000/hooks/health
+    conditions: &conditions-definition
+      - "[BODY] == Healthy"
+      - "[RESPONSE_TIME] < 50"
+      - "[STATUS] == 200"
+    alerts: &alerts-definition
+      - type: ntfy
+
+  - name: freeman
+    group: webhooks
+    url: http://freeman.bob.house:9000/hooks/health
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: media1
+    group: webhooks
+    url: http://media1.bob.house:9000/hooks/health
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: shaxs
+    group: webhooks
+    url: http://shaxs.bob.house:9000/hooks/health
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: wan1
+    group: webhooks
+    url: http://wan1.bob.house:9000/hooks/health
+    conditions: *conditions-definition
+    alerts: *alerts-definition

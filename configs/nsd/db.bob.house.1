@@ -4,7 +4,7 @@ $TTL 7200
 ; SOA
 
 @       IN      SOA    docker2.bob.house. hostmaster.bob.house. (
-                                         2026121600 ; Serial
+                                         2026122800 ; Serial
                                          7200       ; Refresh
                                          1800       ; Retry
                                          1209600    ; Expire
@@ -67,6 +67,7 @@ traefik-docker2     IN        CNAME                docker2
 trilium             IN        CNAME                docker2
 trivy               IN        CNAME                docker2
 vikunja             IN        CNAME                docker2
+mcp-server-docker2  IN        CNAME                docker2
 zimapi              IN        CNAME                docker2
 
 adguard01           IN        CNAME                freeman
@@ -93,12 +94,14 @@ prometheus          IN        CNAME                freeman
 squid               IN        CNAME                freeman
 sshwifty            IN        CNAME                freeman
 traefik-freeman     IN        CNAME                freeman
+mcp-server-freeman  IN        CNAME                freeman
 
 docker-gpu1         IN        CNAME                gpu1
 glances-gpu1        IN        CNAME                gpu1
 kopia-gpu1          IN        CNAME                gpu1
 ollama              IN        CNAME                gpu1
 traefik-gpu1        IN        CNAME                gpu1
+mcp-server-gpu1     IN        CNAME                gpu1
 whisper-asr         IN        CNAME                gpu1
 
 docker-media1       IN        CNAME                media1
@@ -126,6 +129,7 @@ scrutiny            IN        CNAME                media1
 sonarr              IN        CNAME                media1
 traefik-media1      IN        CNAME                media1
 tunarr              IN        CNAME                media1
+mcp-server-media1   IN        CNAME                media1
 webui-media1        IN        CNAME                media1
 wireshark-media1    IN        CNAME                media1
 youtarr             IN        CNAME                media1
@@ -135,6 +139,7 @@ frigate             IN        CNAME                shaxs
 glances-shaxs       IN        CNAME                shaxs
 kopia-shaxs         IN        CNAME                shaxs
 traefik-shaxs       IN        CNAME                shaxs
+mcp-server-shaxs    IN        CNAME                shaxs
 
 miasma              IN        CNAME                wan1
 docker-wan1         IN        CNAME                wan1
@@ -142,4 +147,5 @@ glances-wan1        IN        CNAME                wan1
 kopia-wan1          IN        CNAME                wan1
 traefik-wan1        IN        CNAME                wan1
 webhooks            IN        CNAME                wan1
+mcp-server-wan1     IN        CNAME                wan1
 www                 IN        CNAME                wan1

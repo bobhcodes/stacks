@@ -327,6 +327,36 @@ endpoints:
     conditions: *conditions-definition
     alerts: *alerts-definition
 
+  - name: mcp-server DOCKER2
+    group: containers
+    url: http://192.168.20.65:2375/v1.57/containers/mcp-server/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: mcp-server FREEMAN
+    group: containers
+    url: http://192.168.20.60:2375/v1.57/containers/mcp-server/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: mcp-server MEDIA1
+    group: containers
+    url: http://192.168.20.70:2375/v1.57/containers/mcp-server/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: mcp-server SHAXS
+    group: containers
+    url: http://192.168.20.55:2375/v1.57/containers/mcp-server/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: mcp-server WAN1
+    group: containers
+    url: http://192.168.1.85:2375/v1.57/containers/mcp-server/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
   - name: metube
     group: containers
     url: http://192.168.20.70:2375/v1.57/containers/metube/json

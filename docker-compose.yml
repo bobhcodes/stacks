@@ -170,6 +170,28 @@ services:
       # Mount repository location
       - ${ROOT_DIR:-}/repository/:/repository/:rw
 
+  mcp-server:
+    image: eassbhhtgu/webhooks-mcp-server:latest
+    cap_drop: [ ALL, ]
+    container_name: mcp-server
+    dns: [ 192.168.1.65, ]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      WEBHOOKS_URI: http://host.docker.internal:9000
+    extra_hosts: [ host.docker.internal:host-gateway, ]
+    labels:
+      traefik.docker.network: traefik-network
+      traefik.http.routers.mcp-server-router.entrypoints: lan
+      traefik.http.routers.mcp-server-router.rule: HostRegexp(`^mcp-server-\w+\.bob\.house$`)
+      traefik.http.routers.mcp-server-router.tls: "true"
+      traefik.http.services.mcp-server-service.loadbalancer.server.port: "8080"
+    networks:
+      default: null
+      traefik: null
+    read_only: true
+    security_opt: [ no-new-privileges=true, ]
+    user: 1000:1000
+
   traefik:
     image: traefik:${TRAEFIK_IMAGE_TAG?:missing traefik image tag}
     cap_drop: [ ALL, ]

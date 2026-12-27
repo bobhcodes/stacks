@@ -1,0 +1,24 @@
+{
+	"mcpServers": {
+		"mcp-server-docker2": {
+			"url": "https://mcp-server-docker2.bob.house",
+			"type": "http"
+		},
+		"mcp-server-freeman": {
+			"url": "https://mcp-server-freeman.bob.house",
+			"type": "http"
+		},
+		"mcp-server-media1": {
+			"url": "https://mcp-server-media1.bob.house",
+			"type": "http"
+		},
+		"mcp-server-shaxs": {
+			"url": "https://mcp-server-shaxs.bob.house",
+			"type": "http"
+		},
+		"mcp-server-wan1": {
+			"url": "https://mcp-server-wan1.bob.house",
+			"type": "http"
+		}
+	}
+}

@@ -10,7 +10,9 @@ command=/usr/bin/webhook -hooks /opt/repos/stacks/webhooks.json -verbose
 ```
 
 `supervisorctl update`
+`supervisorctl reload`
+`supervisorctl restart webhook`
+`supervisorctl status`
 
 
-curl --silent --url 'http://127.0.0.1:9000/hooks/docker-ps'
-curl --silent --url 'http://127.0.0.1:9000/hooks/docker-down?profile=docker2&service=httpbin'
+curl --silent --url 'http://127.0.0.1:9000/hooks/docker-compose-pull?profile=media1'
