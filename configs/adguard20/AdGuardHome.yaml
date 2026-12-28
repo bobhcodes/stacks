@@ -196,6 +196,8 @@ filtering:
       - bilibili
       - blaze
       - blizzard_entertainment
+      - bluesky
+      - box
       - canais_globo
       - chatgpt
       - claro
@@ -210,13 +212,19 @@ filtering:
       - directvgo
       - discoveryplus
       - disneyplus
+      - dola
       - douban
-      - ebay
+      - dropbox
+      - electronic_arts
+      - epic_games
       - espn
       - facebook
+      - fdj_united
       - fifa
+      - flickr
       - gemini
       - globoplay
+      - grindr
       - grok
       - hbomax
       - hulu
@@ -224,6 +232,7 @@ filtering:
       - iheartradio
       - imgur
       - instagram
+      - io_interactive
       - iqiyi
       - kakaotalk
       - kik
@@ -239,14 +248,16 @@ filtering:
       - max
       - mercado_libre
       - meta_ai
-      - microsoft_teams
       - minecraft
       - nebula
       - netflix
+      - nintendo
+      - nvidia
       - odysee
       - ok
       - olvid
       - onlyfans
+      - origin
       - paramountplus
       - peacock_tv
       - perplexity
@@ -257,12 +268,15 @@ filtering:
       - pluto_tv
       - privacy
       - qq
+      - questionai
+      - qwen
       - rakuten_viki
       - riot_games
       - roblox
       - rockstar_games
       - samsung_tv_plus
       - shein
+      - shell_shockers
       - shopee
       - signal
       - skype
@@ -293,11 +307,6 @@ filtering:
       - xiaohongshu
       - yy
       - zhihu
-      - fdj_united
-      - grindr
-      - questionai
-      - qwen
-      - shell_shockers
   protection_disabled_until: null
   safe_search:
     enabled: false
