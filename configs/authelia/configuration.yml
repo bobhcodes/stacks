@@ -1,0 +1,81 @@
+access_control:
+  default_policy: deny
+  rules:
+    - domain: opentodo.bob.house
+      policy: one_factor
+
+authentication_backend:
+  file:
+    path: /config/users.yml
+    password:
+      algorithm: argon2
+      argon2:
+        variant: argon2id
+        iterations: 3
+        memory: 65535
+        parallelism: 4
+        key_length: 32
+        salt_length: 16
+
+identity_providers:
+  oidc:
+    jwks:
+      - key_id: example
+        algorithm: RS256
+        use: sig
+        key: {{ secret "/run/secrets/authelia_private_key" | mindent 10 "|" | msquote }}
+    clients:
+      - client_id: opentodo
+        client_name: OpenToDo
+        client_secret: $pbkdf2-sha512$310000$c8p78n7pUMln0jzvd4aK4Q$JNRBzwAo0ek5qKn50cFzzvE9RXV88h1wJn5KGiHrD0YKtZaR/nCb2CJPOsKaPK0hjf.9yHxzQGZziziccp6Yng
+        public: false
+        authorization_policy: one_factor
+        require_pkce: true
+        pkce_challenge_method: ''
+        redirect_uris: [ https://opentodo.bob.house/api/v1/auth/oidc/callback, ]
+        scopes: [ openid, email, profile, ]
+        response_types: [ code, ]
+        grant_types: [ authorization_code, ]
+        access_token_signed_response_alg: none
+        userinfo_signed_response_alg: none
+        token_endpoint_auth_method: client_secret_basic
+
+identity_validation:
+  elevated_session:
+    require_second_factor: true
+  reset_password:
+    jwt_lifespan: '5 minutes'
+
+log:
+  level: info # trace, debug, info, warn, or error
+  file_path: /data/authelia.log
+  keep_stdout: true
+
+notifier:
+  disable_startup_check: false
+  filesystem:
+    filename: /data/notification.txt
+
+regulation:
+  max_retries: 4
+  find_time: 120
+  ban_time: 300
+
+server:
+  address: tcp4://:9091
+
+session:
+  name: authelia_session
+  cookies:
+    - domain: bob.house
+      authelia_url: https://authelia.bob.house
+
+storage:
+  local:
+    path: /data/db.sqlite3
+
+totp:
+  disable: false
+  issuer: bob.house
+  period: 30
+  skew: 1

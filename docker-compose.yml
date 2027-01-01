@@ -224,12 +224,14 @@ configs:
     content: |
       /adguard01/querylog.json*
       /adguard20/querylog.json*
+      /authelia/*.log
       /elengrab/db/backups/*
       /elengrab/logs/*
       /lidarr/logs.db*
       /metube/state/*.old
       /ollama/models/blobs/
       /open-webui/cache/
+      /opentodo/tmp/
       /prometheus/
       /prowlarr/logs.db*
       /radarr/logs.db*
@@ -286,6 +288,8 @@ networks:
     internal: "true"
 
 secrets:
+  authelia_private_key:
+    file: ${REPOS_DIR:-/opt/repos}/Configurations/authelia_private_key
   id_rsa:
     file: ~/.ssh/id_rsa
   known_hosts:

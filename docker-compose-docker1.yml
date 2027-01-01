@@ -62,6 +62,39 @@ services:
       - ${DATA_DIR:-/opt/appdata}/adguard20/:/opt/adguardhome/work/data/:rw
       - ./configs/adguard20/:/opt/adguardhome/conf/:rw
 
+  authelia:
+    image: authelia/authelia:${AUTHELIA_IMAGE_TAG?:missing authelia image tag}
+    cap_drop: [ ALL, ]
+    container_name: authelia
+    dns: [ 192.168.20.65, ]
+    env_file:
+      - ${REPOS_DIR:-/opt/repos}/Configurations/authelia.env
+    environment:
+      TZ: Etc/UTC
+      X_AUTHELIA_CONFIG_FILTERS: template
+    labels:
+      # https://github.com/authelia/authelia/releases/tag/v4.39.28
+      dd.link.template: https://github.com/authelia/authelia/releases/tag/v$${major}.$${minor}.$${patch}
+      dd.tag.family: loose
+      dd.tag.include: ^v\d+\.\d+\.\d+$$
+      dd.watch: "true"
+      traefik.docker.network: traefik-network
+      traefik.http.routers.authelia.entrypoints: lan
+      traefik.http.routers.authelia.rule: Host(`authelia.bob.house`)
+      traefik.http.routers.authelia.tls: "true"
+      traefik.http.services.authelia.loadbalancer.server.port: "9091"
+    networks:
+      default: null
+      traefik: null
+    profiles: [ docker1, docker1a, ]
+    secrets:
+      - source: authelia_private_key
+    security_opt: [ no-new-privileges=true, ]
+    user: 1000:1000
+    volumes:
+      - ./configs/authelia/:/config/:rw
+      - ${DATA_DIR:-/opt/appdata}/authelia/:/data/:rw
+
   authentik-postgresql:
     image: docker.io/library/postgres:16-alpine
     cap_drop: [ ALL, ]
@@ -464,6 +497,48 @@ services:
       - ./configs/homepage/config/:/app/config/:rw
       - ./configs/homepage/icons/:/app/public/icons/:ro
       - ./configs/homepage/images/:/app/public/images/:ro
+
+  opentodo:
+    image: ghcr.io/opentodoapp/opentodo:stable
+    cap_drop: [ ALL, ]
+    container_name: opentodo
+    dns: [ 192.168.20.65, ]
+    environment:
+      OPENTODO_ALLOW_SIGNUP: "true"
+      OPENTODO_BASE_URL: https://opentodo.bob.house
+      OPENTODO_LOG_LEVEL: debug # debug, info, warn or error
+      OPENTODO_SETUP_TOKEN: ba0ecd218c981bdcc09521c00a795deb
+
+      OPENTODO_OIDC_ISSUER: https://authelia.bob.house
+      OPENTODO_OIDC_CLIENT_ID: opentodo
+      OPENTODO_OIDC_CLIENT_SECRET: insecure_secret
+      OPENTODO_OIDC_DISPLAY_NAME: Authelia
+      OPENTODO_OIDC_SCOPES: "openid email profile"
+      OPENTODO_OIDC_ALLOW_PROVISION: "true"
+      OPENTODO_OIDC_SSO_ONLY: "false"
+      OPENTODO_OIDC_PROVIDER_LOGOUT: "true"
+      OPENTODO_OIDC_SYNC_PICTURES: "true"
+      OPENTODO_OIDC_TRUST_MISSING_EMAIL_VERIFIED: "true"
+    healthcheck:
+      test: [ "CMD", "/opentodo", "healthcheck", ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    labels:
+      traefik.docker.network: traefik-network
+      traefik.http.routers.opentodo-router.entrypoints: lan
+      traefik.http.routers.opentodo-router.rule: Host(`opentodo.bob.house`)
+      traefik.http.routers.opentodo-router.tls: "true"
+      traefik.http.services.opentodo-service.loadbalancer.server.port: "8080"
+    networks:
+      default: null
+      traefik: null
+    profiles: [ docker1, docker1b, ]
+    read_only: true
+    security_opt: [ no-new-privileges=true, ]
+    user: 1000:1000
+    volumes: [ "${DATA_DIR:-/opt/appdata}/opentodo/:/data/:rw", ]
 
   prometheus:
     image: prom/prometheus:latest

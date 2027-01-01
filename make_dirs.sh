@@ -17,7 +17,9 @@ own_user_directory() {
 
 if [[ $(hostname --long) =~ ^freeman ]]; then
 	echo freeman
+	make_user_directory "/opt/appdata/authelia/"
 	make_user_directory "/opt/appdata/dockhand/"
+	make_user_directory "/opt/appdata/opentodo/"
 	make_user_directory "/opt/appdata/squid/"
 	make_user_directory "/opt/appdata/squid/data/"
 	make_user_directory "/opt/appdata/squid/log/"

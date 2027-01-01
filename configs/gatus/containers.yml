@@ -27,6 +27,12 @@ endpoints:
     conditions: *conditions-definition
     alerts: *alerts-definition
 
+  - name: authelia
+    group: containers
+    url: http://192.168.20.60:2375/v1.57/containers/authelia/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
   - name: authentik-postgresql
     group: containers
     url: http://192.168.20.60:2375/v1.57/containers/authentik-postgresql/json
@@ -397,6 +403,12 @@ endpoints:
   - name: opencanary
     group: containers
     url: http://192.168.1.85:2375/v1.57/containers/opencanary/json
+    conditions: *conditions-definition
+    alerts: *alerts-definition
+
+  - name: opentodo
+    group: containers
+    url: http://192.168.1.65:2375/v1.57/containers/opentodo/json
     conditions: *conditions-definition
     alerts: *alerts-definition
 

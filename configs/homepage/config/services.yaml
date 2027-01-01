@@ -37,6 +37,12 @@
         icon: apprise.png
         server: docker2
         container: apprise
+    - Authelia: &authelia
+        description: Open-source authentication and authorisation server and portal
+        href: https://authelia.bob.house
+        icon: authelia.png
+        server: docker1
+        container: authelia
     - Authentik: &authentik
         description: Bring all of your authentication into a unified platform
         href: https://authentik.bob.house
@@ -785,6 +791,12 @@
         icon: open-webui-light.webp
         server: docker2
         container: open-webui
+    - OpenToDo: &opentodo
+        description: Open-source, local-first task manager
+        href: https://opentodo.bob.house
+        icon: /icons/opentodo.png
+        server: docker2
+        container: opentodo
     - Paperless-ngx: &paperlessngx
         description: A community-supported open-source document management system
         href: https://paperless-ngx.bob.house
@@ -1059,6 +1071,7 @@
     - Node RED: *nodered
     - NuGet: *nuget
     - Open WebUI: *openwebui
+    - OpenToDo: *opentodo
     - RabbitMQ: *rabbitmq
     - Restfox: *restfox
     - Silverbullet: *silverbullet
@@ -1072,6 +1085,7 @@
     - Adguard 01: *adguard01
     - Adguard 20: *adguard20
     - Apprise: *apprise
+    - Authelia: *authelia
     - Authentik: *authentik
     - Dockhand: *dockhand
     - Dozzle: *dozzle
